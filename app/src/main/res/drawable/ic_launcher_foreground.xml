@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer silver glass ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24A30,30 0 1,1 53.99,24Z"
+        android:strokeWidth="1.6"
+        android:strokeColor="#66E2E8F0" />
+    <!-- Primary prism A left facet -->
+    <path
+        android:fillColor="#FFF8FAFC"
+        android:pathData="M54,27L33,77L42.5,77L54,47.5Z" />
+    <!-- Secondary silver glass A right facet -->
+    <path
+        android:fillColor="#B3C8D0DC"
+        android:pathData="M54,27L75,77L65.5,77L54,47.5Z" />
+    <!-- Floating liquid glass bridge bar -->
+    <path
+        android:fillColor="#E6E2E8F0"
+        android:pathData="M43.5,60.5L64.5,60.5L67.2,66.5L40.8,66.5Z" />
+</vector>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ALIUM</string>
+    <string name="set_default_home">Set ALIUM as Default Home</string>
+    <string name="default_home_active">ALIUM is your active Home Launcher</string>
+    <string name="all_apps">All Apps</string>
+    <string name="close">Close</string>
+    <string name="loading_apps">Loading installed apps…</string>
+    <string name="no_apps_found">No launchable apps found.</string>
+    <string name="open_app_failed">Unable to open this app.</string>
+</resources>
