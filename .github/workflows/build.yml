@@ -30,10 +30,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run unit tests and Android Lint
-        run: ./gradlew testDebugUnitTest lintDebug --stacktrace
+        run: ./gradlew testDebugUnitTest lintDebug --no-configuration-cache --stacktrace
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --no-configuration-cache --stacktrace
 
       - name: Prepare named Debug APK
         run: |
@@ -100,7 +100,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease bundleRelease --stacktrace
+        run: ./gradlew assembleRelease bundleRelease --no-configuration-cache --stacktrace
 
       - name: Prepare named Release APK & AAB
         run: |
