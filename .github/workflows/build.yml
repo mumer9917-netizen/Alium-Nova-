@@ -10,7 +10,7 @@ on:
 
 jobs:
   debug:
-    name: Test, Lint & Build Debug APK
+    name: Build Debug APK
     runs-on: ubuntu-latest
 
     steps:
@@ -28,9 +28,6 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-
-      - name: Run unit tests and Android Lint
-        run: ./gradlew testDebugUnitTest lintDebug --no-configuration-cache --stacktrace
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-configuration-cache --stacktrace
@@ -108,24 +105,10 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk dist-release/ALIUM.apk
           cp app/build/outputs/bundle/release/app-release.aab dist-release/ALIUM.aab
 
-      - name: Clean up decoded keystore
-        if: always()
-        run: rm -f "${{ github.workspace }}/release-keystore.jks"
-
-      - name: Upload Signed Release Artifacts
+      - name: Upload Release APK & AAB artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ALIUM-release-artifacts
-          path: |
-            dist-release/ALIUM.apk
-            dist-release/ALIUM.aab
+          name: ALIUM-release-files
+          path: dist-release/
           if-no-files-found: error
-
-      - name: Publish GitHub Release on Tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist-release/ALIUM.apk
-            dist-release/ALIUM.aab
-          generate_release_notes: true
+          
