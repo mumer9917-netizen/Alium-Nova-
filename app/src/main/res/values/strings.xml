@@ -7,4 +7,6 @@
     <string name="loading_apps">Loading installed apps…</string>
     <string name="no_apps_found">No launchable apps found.</string>
     <string name="open_app_failed">Unable to open this app.</string>
+    <string name="notification_listener_label">ALIUM Notification Badges &amp; Media</string>
+    <string name="settings_title">ALIUM Settings</string>
 </resources>

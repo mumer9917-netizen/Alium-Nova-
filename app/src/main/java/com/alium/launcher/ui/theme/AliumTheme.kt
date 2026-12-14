@@ -64,10 +64,18 @@ fun AliumTheme(
     val context = LocalContext.current
     val view = LocalView.current
     val systemDark = isSystemInDarkTheme()
-    val isDark = when (settings.themeMode) {
-        ThemeMode.SYSTEM -> systemDark
-        ThemeMode.DARK -> true
-        ThemeMode.LIGHT -> false
+    val isDark = if (settings.scheduledThemeEnabled) {
+        isHourInDarkSchedule(
+            currentHour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY),
+            darkStartHour = settings.darkStartHour,
+            darkEndHour = settings.darkEndHour
+        )
+    } else {
+        when (settings.themeMode) {
+            ThemeMode.SYSTEM -> systemDark
+            ThemeMode.DARK -> true
+            ThemeMode.LIGHT -> false
+        }
     }
 
     var systemBatterySaver by remember(context) {
@@ -196,4 +204,18 @@ private fun resolveAccentColor(
     }
     val configured = Color(fallbackArgb)
     return if (isDark) configured else AliumColors.Charcoal
+}
+
+internal fun isHourInDarkSchedule(
+    currentHour: Int,
+    darkStartHour: Int,
+    darkEndHour: Int
+): Boolean {
+    return if (darkStartHour < darkEndHour) {
+        currentHour in darkStartHour until darkEndHour
+    } else if (darkStartHour > darkEndHour) {
+        currentHour >= darkStartHour || currentHour < darkEndHour
+    } else {
+        true
+    }
 }

@@ -4,14 +4,6 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/**
- * Represents an item placed on the Home grid, Dock, or inside a Folder.
- *
- * Correctness Rule #17: Unique indices on cell anchor and slot key prevent overlapping cells
- * and accidental duplicate entries within the same container/page/folder.
- * [folderId] uses [NO_FOLDER] (-1L) when not inside a folder so SQLite unique indices enforce
- * strict uniqueness without NULL bypasses.
- */
 @Entity(
     tableName = "home_items",
     indices = [
@@ -34,7 +26,9 @@ data class HomeItemEntity(
     val spanX: Int = 1,
     val spanY: Int = 1,
     val appWidgetId: Int = NO_WIDGET_ID,
-    val uniqueSlotKey: String
+    val uniqueSlotKey: String,
+    val customOrder: Int = 0,
+    val swipeAction: String? = null
 ) {
     companion object {
         const val CONTAINER_HOME = "HOME"

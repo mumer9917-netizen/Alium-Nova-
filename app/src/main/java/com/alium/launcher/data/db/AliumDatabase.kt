@@ -12,7 +12,7 @@ import androidx.room.RoomDatabase
         FolderEntity::class,
         AppOverrideEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class AliumDatabase : RoomDatabase() {
